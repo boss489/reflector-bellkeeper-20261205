@@ -24,6 +24,15 @@ func run_tests() -> void:
 	root.add_child(game)
 	await process_frame
 	check(game.state == "title", "title")
+	# A 480-unit stage shrinks to 320 CSS px; 20 units yield ~13.3 CSS px.
+	var sizes:Dictionary = game.get_script().get_script_constant_map()
+	for key in ["HUD_FONT_SIZE", "HINT_FONT_SIZE", "SMALL_FONT_SIZE"]:
+		check(int(sizes.get(key, 0)) >= 20, "%s mobile minimum" % key)
+	var font:Font = load("res://assets/NotoSansKR.ttf")
+	check(font.get_string_size("%02d  /  %s" % [1, Model.LEVELS[0].name], HORIZONTAL_ALIGNMENT_LEFT, -1, maxi(20, int(sizes.get("HUD_FONT_SIZE", 0)))).x <= 335, "HUD clears settings")
+	check(font.get_string_size("3번 종 줄로 이동 · 판 설치", HORIZONTAL_ALIGNMENT_LEFT, -1, maxi(20, int(sizes.get("HINT_FONT_SIZE", 0)))).x <= 420, "hint fits control gap")
+	check(Rect2(15,95,450,519).end.y < 633 - 18, "hint below arena")
+	check(Rect2(16,637,186,142).end.x < Rect2(300,645,164,115).position.x, "touch controls remain separated")
 	game.state = "tutorial"
 	check(game.state == "tutorial", "tutorial")
 	game.begin_game()

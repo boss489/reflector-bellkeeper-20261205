@@ -9,6 +9,9 @@ const IVORY := Color("f5e9d1")
 const TEAL := Color("7dd4cf")
 const CORAL := Color("fa927e")
 const SAVE := "user://bellkeeper.cfg"
+const HUD_FONT_SIZE := 22
+const HINT_FONT_SIZE := 21
+const SMALL_FONT_SIZE := 20
 var state := "title"
 var level := 0
 var target := 0
@@ -303,39 +306,39 @@ func draw_logo(at:Vector2) -> void:
 	draw_circle(at+Vector2(0,40), 7, CORAL)
 
 func draw_title() -> void:
-	text("MIDNIGHT / CHIMEKEEPER", Vector2(240,91), 17, TEAL)
+	text("MIDNIGHT / CHIMEKEEPER", Vector2(240,91), SMALL_FONT_SIZE, TEAL)
 	draw_logo(Vector2(240,207))
 	text("반사 종지기", Vector2(240,349), 48, IVORY)
-	text("빛을 꺾어, 세 번의 종을 깨워라", Vector2(240,397), 19, TEAL)
-	text("세 개의 회랑 · 세 번의 순서 · 하나의 판", Vector2(240,442), 17, IVORY)
+	text("빛을 꺾어, 세 번의 종을 깨워라", Vector2(240,397), HINT_FONT_SIZE, TEAL)
+	text("세 회랑 · 순서대로 울리는 종 · 하나의 판", Vector2(240,442), SMALL_FONT_SIZE, IVORY)
 	button("시작하기  ›", Rect2(75,493,330,73))
-	text("최고 기록  %d" % best, Vector2(240,617), 19, GOLD)
-	text("소리  %s   ·   눌러서 전환" % ("끔" if mute else "켬"), Vector2(240,680), 16, TEAL)
-	text("WASD / 방향키 · Space   |   터치 / 마우스", Vector2(240,755), 14)
+	text("최고 기록  %d" % best, Vector2(240,617), SMALL_FONT_SIZE, GOLD)
+	text("소리  %s   ·   눌러서 전환" % ("끔" if mute else "켬"), Vector2(240,680), SMALL_FONT_SIZE, TEAL)
+	text("WASD / 방향키 · Space / 터치", Vector2(240,755), SMALL_FONT_SIZE)
 
 func draw_tutorial() -> void:
 	text("HOW TO PLAY  /  조작 안내", Vector2(240,91), 22, TEAL)
 	box(Rect2(29,127,422,455))
 	text("01   움직여 슬롯에 다가가세요", Vector2(240,196), 22)
-	text("WASD · 방향키 · 하단 방향 패드", Vector2(240,225), 16, TEAL)
+	text("WASD · 방향키 · 터치 / 방향 패드", Vector2(240,225), SMALL_FONT_SIZE, TEAL)
 	for i in range(3):
 		draw_circle(Vector2(145+i*95,299), 25, GOLD if i == 0 else PANEL)
 		text(str(i+1), Vector2(145+i*95,308), 23, BG if i == 0 else IVORY)
 	text("02   숫자 순서대로 종을 울려요", Vector2(240,369), 22)
-	text("공이 오기 전에 판을 설치하세요", Vector2(240,402), 18, TEAL)
-	text("Space / Enter 또는 하단 설치 버튼", Vector2(240,438), 16)
-	text("판은 한 번 반사하거나 5초 후 사라져요", Vector2(240,489), 16, GOLD)
-	text("체력 3 · 제한 90초 (설정에서 해제)", Vector2(240,543), 16)
+	text("공이 오기 전에 판을 설치하세요", Vector2(240,402), SMALL_FONT_SIZE, TEAL)
+	text("Space / Enter 또는 하단 설치 버튼", Vector2(240,438), SMALL_FONT_SIZE)
+	text("판은 한 번 반사하거나 5초 후 사라져요", Vector2(240,489), SMALL_FONT_SIZE, GOLD)
+	text("체력 3 · 제한 90초 (설정에서 해제)", Vector2(240,543), SMALL_FONT_SIZE)
 	button("회랑으로  ›", Rect2(50,628,380,76))
 
 func draw_play() -> void:
 	var slots:Array = Model.slots(level)
 	var bells:Array = Model.bells(level)
-	text("%02d  /  %s" % [level+1, Model.LEVELS[level].name], Vector2(25,34), 18, TEAL, false)
-	text("설정", Vector2(429,35), 17, IVORY)
-	text("♥ %d" % health, Vector2(27,72), 20, CORAL, false)
-	text("종  %d / 3" % target, Vector2(240,72), 19, GOLD)
-	text("∞" if no_timer else "%02d" % maxi(0, 90-int(elapsed)), Vector2(439,72), 19, TEAL)
+	text("%02d  /  %s" % [level+1, Model.LEVELS[level].name], Vector2(25,35), HUD_FONT_SIZE, TEAL, false)
+	text("설정", Vector2(429,35), HUD_FONT_SIZE, IVORY)
+	text("♥ %d" % health, Vector2(27,73), HUD_FONT_SIZE, CORAL, false)
+	text("종  %d / 3" % target, Vector2(240,73), HUD_FONT_SIZE, GOLD)
+	text("∞" if no_timer else "%02d" % maxi(0, 90-int(elapsed)), Vector2(439,73), HUD_FONT_SIZE, TEAL)
 	box(Rect2(15,95,450,519), Color("14283c"), Color("4d7881"))
 	for i in range(3):
 		var lane:Vector2 = slots[i]
@@ -371,13 +374,12 @@ func draw_play() -> void:
 		draw_circle(player+Vector2(0,-7), 8, IVORY)
 		draw_circle(player+Vector2(3,-8), 2, BG)
 	if invuln > 0: draw_arc(player,24,0,TAU,32,CORAL,2)
-	text("%d번 종의 줄에 판을 놓으세요" % (target+1), Vector2(240,599), 16, GOLD)
+	text("%d번 종 줄로 이동 · 판 설치" % (target+1), Vector2(240,633), HINT_FONT_SIZE, IVORY)
 	box(Rect2(16,637,186,142), PANEL, Color("587985"))
 	draw_circle(Vector2(105,705), 46, Color("2d4c5b"))
 	for offset in [Vector2(0,-31),Vector2(31,0),Vector2(0,31),Vector2(-31,0)]:
 		draw_circle(Vector2(105,705)+offset, 12, TEAL)
 	button("판 설치", Rect2(300,645,164,115), CORAL)
-	text("클릭해 이동", Vector2(247,794), 12, TEAL)
 
 func draw_settings() -> void:
 	draw_rect(Rect2(0,0,480,800), Color(0,0,0,0.76))
@@ -393,8 +395,8 @@ func draw_end(won:bool, failed:bool) -> void:
 	var title := "모든 종이 깨어났어요" if won else ("등불이 꺼졌어요" if failed else "회랑을 통과했어요")
 	text(title, Vector2(240,346), 33, GOLD)
 	text("회랑 %d / 3    ·    울린 종 %d / 3" % [level+1,target], Vector2(240,408), 20)
-	text("남은 체력 %d    ·    %d초" % [health,int(elapsed)], Vector2(240,454), 18, TEAL)
+	text("남은 체력 %d    ·    %d초" % [health,int(elapsed)], Vector2(240,454), SMALL_FONT_SIZE, TEAL)
 	if won: text("최고 기록   %d" % best, Vector2(240,504), 21, GOLD)
-	if failed: text("판은 가까이서 설치하고 공의 줄을 피하세요", Vector2(240,510), 17, CORAL)
+	if failed: text("가까이서 판을 놓고 공을 피하세요", Vector2(240,510), SMALL_FONT_SIZE, CORAL)
 	button("처음부터" if failed or won else "다음 회랑  ›", Rect2(45,619,390,78))
-	text("R로 즉시 다시 시작", Vector2(240,742), 15, TEAL)
+	text("R로 즉시 다시 시작", Vector2(240,742), SMALL_FONT_SIZE, TEAL)
