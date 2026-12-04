@@ -1,0 +1,7 @@
+.godot/
+.DS_Store
+*.tmp
+*.log
+*.import
+docs/*.import
+node_modules/
